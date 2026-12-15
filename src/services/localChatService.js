@@ -16,7 +16,9 @@ export function getLocalResponse(message, language = 'es') {
   }
 
   if (matches(['pirámide', 'piramide', 'pyramid', 'pyramid bungalow'])) {
-    return `${k.accommodations.piramide.name}: ${k.accommodations.piramide.description}\n\n✨ **${currentLang === 'es' ? 'Características' : 'Features'}:**\n${k.accommodations.piramide.features.map(f => `• ${f}`).join('\n')}\n👥 *${k.accommodations.piramide.capacity}*`;
+    return currentLang === 'es'
+      ? `🛠️ En este momento estamos haciendo arreglos locativos en el **${k.accommodations.piramide.name}**, así que no está disponible para nuevas reservas.\n\nTe recomiendo el **${k.accommodations.garden.name}**: ${k.accommodations.garden.description}`
+      : `🛠️ The **${k.accommodations.piramide.name}** is currently under renovation and is not available for new bookings.\n\nWe recommend **${k.accommodations.garden.name}**: ${k.accommodations.garden.description}`;
   }
 
   if (matches(['boutique', 'hotel boutique', 'cabaña', 'cabana', 'cabin', 'familiar', 'family'])) {

@@ -15,7 +15,8 @@ export default function AccommodationDetail({
   whatsappUrl,
   imageOnRight = false,
   btnText = "Reservar Ahora",
-  altText
+  altText,
+  notice
 }) {
   const isBoutique = id === "boutique";
   const isGlamping = id === "garden" || id === "piramide";
@@ -53,6 +54,12 @@ export default function AccommodationDetail({
           {isBoutique ? "Hotel Boutique" : isGlamping ? "Glamping Premium" : "Alojamiento Campestre"}
         </span>
         <h2 className={styles.title}>{title}</h2>
+        {notice && (
+          <div className={styles.noticeBox} role="status">
+            <strong>{notice.label}</strong>
+            <span>{notice.text}</span>
+          </div>
+        )}
         <p className={styles.description}>{description}</p>
 
         {/* Capacity Indicator */}
@@ -73,9 +80,15 @@ export default function AccommodationDetail({
 
         {/* Action Button */}
         <div className={styles.actions}>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
-            {btnText}
-          </a>
+          {notice ? (
+            <a href={notice.altHref} className="btn-primary">
+              {notice.altText}
+            </a>
+          ) : (
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              {btnText}
+            </a>
+          )}
         </div>
       </motion.div>
     </section>

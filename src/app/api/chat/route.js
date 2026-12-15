@@ -47,6 +47,7 @@ ALOJAMIENTOS:
    - Descripción: ${knowledge.accommodations.piramide.description}
    - Capacidad: ${knowledge.accommodations.piramide.capacity}
    - Detalles: ${knowledge.accommodations.piramide.features.join(', ')}
+   - ESTADO ACTUAL: estamos haciendo arreglos locativos en el Pyramid Bungalow y NO está disponible para nuevas reservas. Si preguntan por él, explícalo con amabilidad y recomienda el Garden Bungalow (jacuzzi privado).
 
 CELEBRACIONES ESPECIALES:
 - Descripción: ${knowledge.celebrations.description}

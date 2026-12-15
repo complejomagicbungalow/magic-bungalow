@@ -214,6 +214,11 @@ export default function Home() {
                 btnTextBook={t.accommodations.btnBookNow}
                 onMoreClick={() => scrollToSection("piramide")}
                 onBookClick={() => window.open(whatsappUrl, "_blank")}
+                notice={{
+                  label: language === "en" ? "Under renovation" : "En arreglos locativos",
+                  altText: language === "en" ? "See Garden" : "Ver Garden",
+                  onAltClick: () => scrollToSection("garden"),
+                }}
               />
             </div>
           </section>
@@ -250,6 +255,14 @@ export default function Home() {
               imageOnRight={false}
               btnText={t.accommodations.btnBookNow}
               altText="Glamping Pirámide en Villa de Leyva Pyramid Bungalow"
+              notice={{
+                label: language === "en" ? "Under renovation" : "Estamos haciendo arreglos locativos",
+                text: language === "en"
+                  ? "Pyramid Bungalow is temporarily unavailable for new bookings. We invite you to enjoy Garden Bungalow, with its private jacuzzi."
+                  : "El Pyramid Bungalow no está disponible temporalmente para nuevas reservas. Te invitamos a disfrutar el Garden Bungalow, con jacuzzi privado.",
+                altText: language === "en" ? "See Garden Bungalow" : "Conoce el Garden Bungalow",
+                altHref: "#garden",
+              }}
             />
           </div>
 

@@ -171,3 +171,17 @@
     gap: 8px;
   }
 }
+
+.noticeRibbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(44, 42, 41, 0.82);
+  color: var(--color-white);
+  text-align: center;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}

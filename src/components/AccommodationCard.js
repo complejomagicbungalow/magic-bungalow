@@ -13,7 +13,8 @@ export default function AccommodationCard({
   btnTextMore = "Ver más",
   btnTextBook = "Reservar",
   onMoreClick,
-  onBookClick
+  onBookClick,
+  notice
 }) {
   return (
     <motion.div
@@ -27,6 +28,11 @@ export default function AccommodationCard({
       <div className={styles.imageContainer} onClick={onMoreClick}>
         <img src={image} alt={title} className={styles.image} />
         <div className={styles.imageOverlay}></div>
+
+        {/* Temporary notice ribbon (e.g. renovations) */}
+        {notice && (
+          <div className={styles.noticeRibbon}>{notice.label}</div>
+        )}
         
         {/* Quick Capacity Badge */}
         <div className={styles.badge}>
@@ -59,9 +65,15 @@ export default function AccommodationCard({
           <button onClick={onMoreClick} className={styles.btnMore}>
             {btnTextMore}
           </button>
-          <button onClick={onBookClick} className={styles.btnBook}>
-            {btnTextBook}
-          </button>
+          {notice ? (
+            <button onClick={notice.onAltClick} className={styles.btnBook}>
+              {notice.altText}
+            </button>
+          ) : (
+            <button onClick={onBookClick} className={styles.btnBook}>
+              {btnTextBook}
+            </button>
+          )}
         </div>
       </div>
     </motion.div>
